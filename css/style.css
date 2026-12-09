@@ -1,0 +1,855 @@
+/*
+ * ============================================================
+ * 寻味华夏 · 舌尖上的千年传承 —— 全站统一样式表
+ * 文件名: style.css
+ * 技术点: CSS选择器 / 盒子模型 / Flex弹性布局 / 浮动 /
+ *         背景样式 / 边框 / hover交互 / CSS动画 / 响应式
+ * ============================================================
+ */
+
+/* ---------- 1. CSS 变量（自定义属性）：统一配色 ---------- */
+:root {
+    --red-deep: #8f1d18;      /* 中国红 · 深 */
+    --red: #b02a22;           /* 中国红 · 主 */
+    --gold: #c8a45c;          /* 鎏金 */
+    --gold-light: #e6cf9a;    /* 浅金 */
+    --ink: #2b1d14;           /* 墨色 */
+    --ink-soft: #5b4636;      /* 淡墨 */
+    --rice: #fbf6ea;          /* 米白背景 */
+    --paper: #f3e9d2;         /* 宣纸色 */
+    --bamboo: #5a7247;        /* 竹青 */
+    --shadow: 0 6px 20px rgba(43, 29, 20, 0.14);
+}
+
+/* ---------- 2. 全局重置与基础设置（元素选择器 + 盒子模型） ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;   /* 盒子模型：边框和内边距计入宽高 */
+}
+
+html {
+    scroll-behavior: smooth;  /* 平滑滚动 */
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", "SimSun", sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ink);
+    background-color: var(--rice);
+    /* 背景样式：宣纸纹理（径向渐变叠加） */
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(200, 164, 92, 0.06) 0 2px, transparent 2px),
+        radial-gradient(circle at 80% 60%, rgba(176, 42, 34, 0.04) 0 2px, transparent 2px);
+    background-size: 32px 32px, 48px 48px;
+}
+
+img {
+    max-width: 100%;          /* 图片自适应，防止溢出 */
+    display: block;
+}
+
+a {
+    color: var(--red-deep);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--gold);
+}
+
+ul, ol {
+    list-style: none;
+}
+
+/* ---------- 3. 通用容器与排版类 ---------- */
+.container {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 72px 0;
+}
+
+.section-alt {
+    background-color: var(--paper);
+}
+
+/* 标题装饰：伪元素实现传统纹样横线 */
+.section-title {
+    text-align: center;
+    font-size: 2.1rem;
+    color: var(--red-deep);
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+    position: relative;
+    padding-bottom: 18px;
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 76px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    letter-spacing: 2px;
+    margin-bottom: 44px;
+}
+
+.text-gold {
+    color: var(--gold);
+}
+
+/* ---------- 4. 顶部导航（Flex 弹性布局） ---------- */
+.site-header {
+    background-color: rgba(43, 29, 20, 0.96);
+    position: sticky;         /* 吸顶导航 */
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: var(--shadow);
+}
+
+.header-inner {
+    display: flex;            /* 弹性布局 */
+    align-items: center;
+    justify-content: space-between;
+    min-height: 74px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold-light);
+}
+
+.logo img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+}
+
+.logo-text strong {
+    display: block;
+    font-size: 1.25rem;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+}
+
+.logo-text small {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: #cbb79a;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 6px;
+}
+
+/* 后代选择器 + 伪类 hover 交互 */
+.nav-menu li a {
+    display: block;
+    padding: 10px 18px;
+    color: #f0e4cc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+    color: var(--gold-light);
+    background-color: var(--red-deep);
+}
+
+.nav-toggle {
+    display: none;            /* 移动端才显示 */
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 1.4rem;
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ---------- 5. 首页横幅 Hero（背景样式 + 动画） ---------- */
+.hero {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    /* 背景样式：图片 + 遮罩渐变 */
+    background:
+        linear-gradient(rgba(43, 29, 20, 0.72), rgba(43, 29, 20, 0.45)),
+        url("../images/hero-banquet.png") center/cover no-repeat;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-inner {
+    width: min(900px, 92%);
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+.hero h1 {
+    font-size: 3.4rem;
+    letter-spacing: 10px;
+    color: var(--gold-light);
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    animation: fadeUp 1s ease both;   /* CSS 动画 */
+}
+
+.hero h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 6px;
+    margin: 16px 0 22px;
+    color: #f7ead0;
+    animation: fadeUp 1.2s ease both;
+}
+
+.hero p {
+    font-size: 1.05rem;
+    max-width: 640px;
+    margin: 0 auto 32px;
+    color: #e8dcc4;
+    animation: fadeUp 1.4s ease both;
+}
+
+/* 按钮：边框 + hover 交互 */
+.btn {
+    display: inline-block;
+    padding: 13px 34px;
+    border-radius: 30px;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--red);
+    color: #fff;
+    border: 2px solid var(--gold);
+}
+
+.btn-primary:hover {
+    background: var(--gold);
+    color: var(--ink);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--gold-light);
+    border: 2px solid var(--gold-light);
+    margin-left: 12px;
+}
+
+.btn-ghost:hover {
+    background: var(--gold-light);
+    color: var(--ink);
+}
+
+/* 动画关键帧 */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatLantern {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-12px) rotate(2deg); }
+}
+
+/* ---------- 6. 图文展示区域（Flex + 图片排版） ---------- */
+.intro-grid {
+    display: flex;                 /* 弹性布局 */
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+}
+
+.intro-grid .intro-img,
+.intro-grid .intro-text {
+    flex: 1 1 420px;
+}
+
+/* 图片排版：主图 + 装饰边框 */
+.intro-img {
+    position: relative;
+    padding: 14px;
+    border: 1px solid var(--gold);
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.intro-img img {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.intro-img::before {
+    content: "味";
+    position: absolute;
+    top: -26px;
+    right: -18px;
+    width: 66px;
+    height: 66px;
+    line-height: 66px;
+    text-align: center;
+    font-size: 2rem;
+    color: #fff;
+    background: var(--red);
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    box-shadow: var(--shadow);
+}
+
+.intro-text h3 {
+    font-size: 1.9rem;
+    color: var(--red-deep);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.intro-text .en {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+    display: block;
+}
+
+.intro-text p {
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+/* ---------- 7. 卡片布局（Flex + 盒子模型 + hover） ---------- */
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    justify-content: center;
+}
+
+.card {
+    flex: 1 1 280px;
+    max-width: 360px;
+    background: #fff;
+    border: 1px solid #e5d8bd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 30px rgba(143, 29, 24, 0.22);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.08);        /* 图片 hover 放大 */
+}
+
+.card-body {
+    padding: 20px 22px 24px;
+}
+
+.card-body h3 {
+    font-size: 1.25rem;
+    color: var(--red-deep);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.card-body p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+}
+
+.card-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    color: var(--red-deep);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    background: #fdf8ec;
+}
+
+/* ---------- 8. 传统纹样分隔条 ---------- */
+.divider {
+    height: 26px;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--red-deep) 0 10px,
+        var(--gold) 10px 20px
+    );
+    opacity: 0.85;
+}
+
+/* ---------- 9. 节令美食时间轴（浮动 + 清除浮动） ---------- */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-left: 40px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(var(--gold), var(--red));
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+    padding: 18px 24px;
+    background: #fff;
+    border-left: 4px solid var(--red);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 26px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--red-deep);
+}
+
+.timeline-item h3 {
+    color: var(--red-deep);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.timeline-item time {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.timeline-item img {
+    float: right;              /* 浮动布局 */
+    width: 150px;
+    margin: 6px 0 8px 18px;
+    border-radius: 6px;
+    border: 2px solid var(--gold-light);
+}
+
+.timeline-item::after {        /* 清除浮动 */
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* ---------- 10. 表格样式（八大菜系对比） ---------- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;   /* 盒子模型：合并边框 */
+    background: #fff;
+    box-shadow: var(--shadow);
+    font-size: 0.95rem;
+}
+
+.data-table caption {
+    caption-side: top;
+    font-size: 1.15rem;
+    color: var(--red-deep);
+    letter-spacing: 2px;
+    padding-bottom: 14px;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #e0d3b6;
+    padding: 13px 16px;
+    text-align: left;
+}
+
+.data-table thead th {
+    background: var(--red-deep);
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #fbf4e4;         /* 斑马纹 */
+}
+
+.data-table tbody tr:hover {
+    background: #f6e8cd;         /* 行 hover 交互 */
+}
+
+.data-table td:first-child {
+    color: var(--red-deep);
+    font-weight: bold;
+}
+
+/* ---------- 11. 有序/无序列表样式 ---------- */
+.custom-list {
+    margin: 16px 0 0 4px;
+}
+
+.custom-list li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 10px;
+    color: var(--ink-soft);
+}
+
+.custom-list li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+}
+
+.ordered-list {
+    counter-reset: step;         /* 有序列表自定义编号 */
+    margin: 18px 0;
+}
+
+.ordered-list li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 42px;
+    margin-bottom: 14px;
+    color: var(--ink-soft);
+}
+
+.ordered-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    border-radius: 50%;
+    background: var(--red-deep);
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+/* ---------- 12. 视频与音频展示区 ---------- */
+.media-grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.media-video,
+.media-audio {
+    flex: 1 1 420px;
+}
+
+.media-video video {
+    width: 100%;
+    border-radius: 8px;
+    border: 4px solid var(--gold);
+    box-shadow: var(--shadow);
+    display: block;
+}
+
+.audio-box {
+    background: #fff;
+    border: 1px solid #e5d8bd;
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.audio-box h3 {
+    color: var(--red-deep);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.audio-box p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+}
+
+.audio-box audio {
+    width: 100%;
+}
+
+/* ---------- 13. 表单控件样式 ---------- */
+.contact-form {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 36px;
+    border-radius: 10px;
+    border-top: 4px solid var(--red);
+    box-shadow: var(--shadow);
+}
+
+.form-row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1 1 200px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--red-deep);
+    font-size: 0.92rem;
+    letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d9c9a8;    /* 边框 */
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fffdf8;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(176, 42, 34, 0.12);
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-tip {
+    min-height: 24px;
+    margin-top: 12px;
+    color: var(--bamboo);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.form-tip.error {
+    color: var(--red-deep);
+}
+
+/* ---------- 14. 团队介绍卡片 ---------- */
+.team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    justify-content: center;
+}
+
+.team-card {
+    flex: 1 1 240px;
+    max-width: 300px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 28px 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+}
+
+.team-card .avatar {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--red-deep);
+    color: var(--gold-light);
+    font-size: 2rem;
+    line-height: 82px;
+    border: 3px solid var(--gold);
+}
+
+.team-card h3 {
+    color: var(--red-deep);
+    letter-spacing: 2px;
+}
+
+.team-card span {
+    display: block;
+    color: var(--gold);
+    font-size: 0.85rem;
+    margin: 4px 0 10px;
+}
+
+.team-card p {
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+}
+
+/* ---------- 15. 页脚：版权 / 人员 / 联系方式 ---------- */
+.site-footer {
+    background: var(--ink);
+    color: #e8dcc4;
+    padding: 56px 0 24px;
+    border-top: 4px solid var(--gold);
+}
+
+.footer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+    justify-content: space-between;
+}
+
+.footer-col {
+    flex: 1 1 240px;
+}
+
+.footer-col h4 {
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(200, 164, 92, 0.4);
+}
+
+.footer-col p,
+.footer-col li {
+    font-size: 0.88rem;
+    color: #c9bba2;
+    margin-bottom: 8px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(200, 164, 92, 0.25);
+    font-size: 0.82rem;
+    color: #a99b84;
+    letter-spacing: 1px;
+}
+
+/* ---------- 16. 返回顶部按钮 ---------- */
+#backTop {
+    position: fixed;
+    right: 26px;
+    bottom: 30px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--red-deep);
+    color: var(--gold-light);
+    border: 2px solid var(--gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    display: none;             /* JS 控制显示 */
+    z-index: 99;
+    transition: transform 0.3s ease;
+}
+
+#backTop:hover {
+    transform: translateY(-4px);
+}
+
+/* ---------- 17. 响应式布局（媒体查询） ---------- */
+@media (max-width: 860px) {
+    .nav-menu {
+        display: none;         /* 小屏隐藏菜单，由 JS 展开 */
+        flex-direction: column;
+        width: 100%;
+        background: var(--ink);
+    }
+    .nav-menu.show {
+        display: flex;
+    }
+    .nav-toggle {
+        display: block;
+    }
+    .header-inner {
+        flex-wrap: wrap;
+        padding: 10px 0;
+    }
+    .hero h1 {
+        font-size: 2.2rem;
+        letter-spacing: 5px;
+    }
+    .hero h2 {
+        font-size: 1.1rem;
+    }
+    .section-title {
+        font-size: 1.6rem;
+    }
+    .btn-ghost {
+        display: block;
+        margin: 14px auto 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 { font-size: 1.7rem; }
+    .intro-text h3 { font-size: 1.5rem; }
+    .form-row { flex-direction: column; gap: 0; }
+}

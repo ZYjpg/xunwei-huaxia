@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 · 寻味华夏</title>
+    <meta name="description" content="了解「寻味华夏」网站的设计思路、制作者简介与联系方式。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== 顶部导航 ===== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <img src="images/hero-banquet.png" alt="寻味华夏标志">
+                <span class="logo-text"><strong>寻味华夏</strong><small>TASTE OF CHINA</small></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰</button>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="cuisines.html">八大菜系</a></li>
+                    <li><a href="festivals.html">节令食俗</a></li>
+                    <li><a href="culture.html">烹饪文化</a></li>
+                    <li><a href="about.html" class="active">关于我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" style="min-height:320px;background:linear-gradient(rgba(43,29,20,.82),rgba(143,29,24,.72)),url('images/hero-banquet.png') center/cover no-repeat;">
+        <div class="hero-inner" style="padding:36px 0;">
+            <h1 style="font-size:2.6rem;">关于我们</h1>
+            <h2>以代码致敬文化</h2>
+            <p>一群热爱传统文化的青年学子，用前端技术搭建这座连接古今的"味觉桥梁"。</p>
+        </div>
+    </section>
+
+    <!-- ===== 网站介绍 ===== -->
+    <section class="section">
+        <div class="container intro-grid">
+            <div class="intro-text">
+                <h3>我们的设计初心</h3>
+                <span class="en">OUR DESIGN INTENTION</span>
+                <p>中华美食文化博大精深，是传统文化中最鲜活、最有温度的部分。我们希望通过一个网站，让更多人尤其是年轻人了解八大菜系、节令食俗与烹饪智慧，在指尖的浏览中感受文化的魅力。</p>
+                <p>网站以"寻味华夏 · 舌尖上的千年传承"为主题，采用中国红、墨色与鎏金的传统配色，运用卡片布局、图文展示与时间轴等多种排版，力求内容充实、设计雅致、体验流畅。</p>
+                <p class="text-gold">· 技术让文化被看见，文化让技术有温度</p>
+            </div>
+            <div class="intro-img" style="max-width:460px;">
+                <img src="images/hero-banquet.png" alt="中华美食盛宴">
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ===== 制作者简介（个人独立完成） ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">制作者简介</h2>
+            <p class="section-subtitle">ABOUT THE AUTHOR · 独立完成，用心呈现</p>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="avatar">我</div>
+                    <h3>钟易</h3>
+                    <span>计算机科学与技术18班 · 成都文理学院</span>
+                    <p>钟易，学号 243817311831，成都文理学院计算机科学与技术18班学生。本网站由本人独立策划、设计与开发，使用原生 HTML、CSS 与 JavaScript 完成，希望借助网页技术让更多人感受中华传统美食文化的魅力。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 技术说明 ===== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">技术实现</h2>
+            <p class="section-subtitle">TECHNOLOGY · 纯原生前端技术打造</p>
+            <div class="card-grid">
+                <article class="card">
+                    <div class="card-body">
+                        <h3>结构 · HTML5</h3>
+                        <p>语义化标签组织页面结构，包含导航栏、图文区、卡片、表格、列表、表单、音频与视频等丰富元素。</p>
+                        <span class="card-tag">语义化</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-body">
+                        <h3>样式 · CSS3</h3>
+                        <p>运用选择器、盒子模型、Flex 弹性布局、浮动、背景、边框、hover 交互与动画，实现统一而雅致的视觉风格。</p>
+                        <span class="card-tag">响应式</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card-body">
+                        <h3>交互 · JavaScript</h3>
+                        <p>实现移动端菜单展开、返回顶部、表单校验等交互效果，提升用户体验。未使用任何第三方前端框架。</p>
+                        <span class="card-tag">原生JS</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 视频展示区 ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">作品视频演示</h2>
+            <p class="section-subtitle">VIDEO DEMO · 点击播放了解网站设计思路与成果</p>
+            <div class="media-video" style="max-width:860px;margin:0 auto;">
+                <video controls poster="images/hero-banquet.png">
+                    <source src="video/demo.mp4" type="video/mp4">
+                    您的浏览器不支持 video 标签。
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 联系方式 ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">联系我们</h2>
+            <p class="section-subtitle">CONTACT US · 期待你的声音</p>
+            <form class="contact-form" id="contactForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cname">姓名 *</label>
+                        <input type="text" id="cname" name="cname" placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label for="cemail">邮箱 *</label>
+                        <input type="email" id="cemail" name="cemail" placeholder="name@example.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subject">咨询主题</label>
+                    <select id="subject" name="subject">
+                        <option value="">请选择</option>
+                        <option value="内容建议">内容建议</option>
+                        <option value="技术交流">技术交流</option>
+                        <option value="合作洽谈">合作洽谈</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="content">留言内容 *</label>
+                    <textarea id="content" name="content" placeholder="请留下您的宝贵意见……"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">发送留言</button>
+                <p class="form-tip" id="formTip"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>关于本站</h4>
+                <p>「寻味华夏」是一个介绍中华传统美食文化的主题网站，旨在弘扬中国传统文化，展现舌尖上的东方智慧。本站为 Web 前端课程期末考核作品。</p>
+            </div>
+            <div class="footer-col">
+                <h4>制作人员</h4>
+                <ul>
+                    <li>制作人：钟易（独立策划、设计与开发）</li>
+                    <li>指导老师：朱老师</li>
+                    <li>完成时间：2026年12月</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>联系方式</h4>
+                <ul>
+                    <li>学校：成都文理学院</li>
+                    <li>班级：计算机科学与技术18班</li>
+                    <li>学号：243817311831</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 寻味华夏 · 舌尖上的千年传承　版权所有　|　本站所有图文素材均为原创，仅供学习交流使用</p>
+        </div>
+    </footer>
+    <button id="backTop" title="返回顶部">↑</button>
+    <script>
+        document.getElementById('navToggle').addEventListener('click', function () {
+            document.getElementById('navMenu').classList.toggle('show');
+        });
+        var backTop = document.getElementById('backTop');
+        window.addEventListener('scroll', function () {
+            backTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+        backTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        var form = document.getElementById('contactForm');
+        var tip = document.getElementById('formTip');
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = document.getElementById('cname').value.trim();
+            var email = document.getElementById('cemail').value.trim();
+            var content = document.getElementById('content').value.trim();
+            if (!name || !email || !content) {
+                tip.textContent = '请填写完整必填项（带 * 号）后再提交。';
+                tip.className = 'form-tip error';
+                return;
+            }
+            if (!/^\S+@\S+\.\S+$/.test(email)) {
+                tip.textContent = '邮箱格式不正确，请检查后重试。';
+                tip.className = 'form-tip error';
+                return;
+            }
+            tip.textContent = '留言已发送，感谢你的关注！';
+            tip.className = 'form-tip';
+            form.reset();
+        });
+    </script>
+</body>
+</html>

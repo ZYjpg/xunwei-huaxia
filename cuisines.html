@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>八大菜系 · 寻味华夏</title>
+    <meta name="description" content="详细介绍中国八大菜系：鲁、川、粤、苏、闽、浙、湘、徽的风味特点与代表名菜。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== 顶部导航 ===== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <img src="images/hero-banquet.png" alt="寻味华夏标志">
+                <span class="logo-text"><strong>寻味华夏</strong><small>TASTE OF CHINA</small></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="展开菜单">☰</button>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="cuisines.html" class="active">八大菜系</a></li>
+                    <li><a href="festivals.html">节令食俗</a></li>
+                    <li><a href="culture.html">烹饪文化</a></li>
+                    <li><a href="about.html">关于我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== 页面标题区 ===== -->
+    <section class="hero" style="min-height:320px;background:linear-gradient(rgba(43,29,20,.82),rgba(143,29,24,.75)),url('images/sichuan.png') center/cover no-repeat;">
+        <div class="hero-inner" style="padding:36px 0;">
+            <h1 style="font-size:2.6rem;">八大菜系</h1>
+            <h2>一方水土，一方滋味</h2>
+            <p>鲁、川、粤、苏、闽、浙、湘、徽，八大菜系各领风骚，共同绘就中华饮食的恢弘画卷。</p>
+        </div>
+    </section>
+
+    <!-- ===== 菜系对比表格 ===== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">八大菜系一览</h2>
+            <p class="section-subtitle">EIGHT GREAT CUISINES · 风味与代表菜对照</p>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>表 1　中国八大菜系风味特点与代表菜品</caption>
+                    <thead>
+                        <tr>
+                            <th>菜系</th>
+                            <th>地域</th>
+                            <th>风味特点</th>
+                            <th>代表菜品</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>鲁菜</td><td>山东</td><td>咸鲜纯正，火候精湛</td><td>糖醋鲤鱼、九转大肠</td></tr>
+                        <tr><td>川菜</td><td>四川</td><td>麻辣鲜香，百菜百味</td><td>麻婆豆腐、宫保鸡丁</td></tr>
+                        <tr><td>粤菜</td><td>广东</td><td>清鲜爽嫩，选料广博</td><td>白切鸡、虾饺、烧鹅</td></tr>
+                        <tr><td>苏菜</td><td>江苏</td><td>清雅平和，刀工细腻</td><td>松鼠鳜鱼、扬州炒饭</td></tr>
+                        <tr><td>闽菜</td><td>福建</td><td>清鲜淡爽，擅用红糟</td><td>佛跳墙、荔枝肉</td></tr>
+                        <tr><td>浙菜</td><td>浙江</td><td>清鲜脆嫩，精巧雅致</td><td>西湖醋鱼、龙井虾仁</td></tr>
+                        <tr><td>湘菜</td><td>湖南</td><td>香辣咸鲜，烟熏腊味</td><td>剁椒鱼头、腊味合蒸</td></tr>
+                        <tr><td>徽菜</td><td>安徽</td><td>重油重色，火功独到</td><td>臭鳜鱼、毛豆腐</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ===== 卡片图文展示 ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">代表风味赏析</h2>
+            <p class="section-subtitle">TASTING NOTES · 每一道菜都是一方风土</p>
+            <div class="card-grid">
+                <article class="card">
+                    <img src="images/sichuan.png" alt="川菜火锅">
+                    <div class="card-body">
+                        <h3>川菜 · 巴蜀之魂</h3>
+                        <p>麻辣是川菜的灵魂，但川菜绝非只有辣。郫县豆瓣酱的醇香、保宁醋的酸香、花椒的麻香，交织出"七味"的层次。</p>
+                        <span class="card-tag">麻辣鲜香</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="images/cantonese.png" alt="粤式点心">
+                    <div class="card-body">
+                        <h3>粤菜 · 岭南山海</h3>
+                        <p>背靠五岭、面朝大海，粤菜取山海之珍。蒸、炒、焗、炖十八般武艺齐上，追求食材本味与火候的极致。</p>
+                        <span class="card-tag">清鲜精致</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="images/shandong.png" alt="鲁菜糖醋鲤鱼">
+                    <div class="card-body">
+                        <h3>鲁菜 · 孔府遗韵</h3>
+                        <p>作为北方菜系的代表，鲁菜讲究"食不厌精，脍不厌细"。爆、炒、烧、炸技法纯熟，汤菜尤为见长。</p>
+                        <span class="card-tag">咸鲜端庄</span>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="images/tanghulu.png" alt="北京糖葫芦小吃">
+                    <div class="card-body">
+                        <h3>京味小吃 · 市井烟火</h3>
+                        <p>糖葫芦酸甜脆亮，是北方冬日街头的记忆。小吃虽微，却承载着一座城市的温度与烟火气。</p>
+                        <span class="card-tag">传统小吃</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 无序列表知识点 ===== -->
+    <section class="section">
+        <div class="container intro-grid">
+            <div class="intro-text">
+                <h3>中国饮食的四大特征</h3>
+                <span class="en">FOUR CHARACTERISTICS</span>
+                <ul class="custom-list">
+                    <li><strong>选料广博：</strong>天地万物皆可入馔，讲究时令与产地。</li>
+                    <li><strong>技法多样：</strong>煎炒烹炸炖焖煨，三十余种烹饪技法各有所长。</li>
+                    <li><strong>五味调和：</strong>酸、甜、苦、辣、咸相生相济，追求"和"的境界。</li>
+                    <li><strong>饮食有礼：</strong>座次、上菜、敬酒皆有规矩，体现中华礼仪之邦的风范。</li>
+                </ul>
+            </div>
+            <div class="intro-img" style="max-width:460px;">
+                <img src="images/tea-ceremony.png" alt="传统茶点">
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>关于本站</h4>
+                <p>「寻味华夏」是一个介绍中华传统美食文化的主题网站，旨在弘扬中国传统文化，展现舌尖上的东方智慧。本站为 Web 前端课程期末考核作品。</p>
+            </div>
+            <div class="footer-col">
+                <h4>制作人员</h4>
+                <ul>
+                    <li>制作人：钟易（独立策划、设计与开发）</li>
+                    <li>指导老师：朱老师</li>
+                    <li>完成时间：2026年12月</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>联系方式</h4>
+                <ul>
+                    <li>学校：成都文理学院</li>
+                    <li>班级：计算机科学与技术18班</li>
+                    <li>学号：243817311831</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 寻味华夏 · 舌尖上的千年传承　版权所有　|　本站所有图文素材均为原创，仅供学习交流使用</p>
+        </div>
+    </footer>
+    <button id="backTop" title="返回顶部">↑</button>
+    <script>
+        document.getElementById('navToggle').addEventListener('click', function () {
+            document.getElementById('navMenu').classList.toggle('show');
+        });
+        var backTop = document.getElementById('backTop');
+        window.addEventListener('scroll', function () {
+            backTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+        backTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

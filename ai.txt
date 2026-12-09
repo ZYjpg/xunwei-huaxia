@@ -1,0 +1,89 @@
+==========================================================
+寻味华夏 · 舌尖上的千年传承 —— AI 提示词记录文件
+==========================================================
+说明：本文件记录网站制作过程中使用的全部提示词（Prompt），
+包括图片生成提示词与背景音乐创作思路，按题目要求统一存放。
+
+----------------------------------------------------------
+一、图片生成提示词（共 10 张，均为原创 AI 生成）
+----------------------------------------------------------
+
+【images/hero-banquet.png —— 首页横幅 / 标志】
+Prompt: A grand Chinese traditional food banquet table viewed from a low angle, abundant classic dishes like Peking duck, dumplings, braised fish, dim sum, noodles, tea set, warm golden lantern light, ornate Chinese wooden architecture background, red and gold festive color palette, cinematic food photography, highly detailed, appetizing, no text, no watermark
+参数: 1536x1024, quality=medium
+
+【images/sichuan.png —— 川菜】
+Prompt: Authentic Sichuan cuisine hot pot and mapo tofu, rich red chili oil, floating chili peppers and Sichuan peppercorns, steaming hot, rustic Chinese ceramic bowls on dark wooden table, dramatic warm lighting, professional food photography, highly detailed, no text, no watermark
+参数: 1536x1024, quality=medium
+
+【images/cantonese.png —— 粤菜点心】
+Prompt: Elegant Cantonese dim sum bamboo steamers with shrimp dumplings, bbq pork buns and egg tarts, delicate white porcelain teacup beside, soft natural window light, refined Chinese restaurant setting, clean composition, professional food photography, no text, no watermark
+参数: 1536x1024, quality=medium
+
+【images/dumplings.png —— 饺子】
+Prompt: Traditional Chinese dumplings jiaozi on a wooden board with flour dust, some steaming in a bamboo steamer, red festive paper lanterns blurred background, warm daylight, authentic homemade atmosphere, close-up food photography, highly detailed, no text, no watermark
+参数: 1536x1024, quality=medium
+
+【images/zongzi.png —— 粽子】
+Prompt: Traditional Chinese rice dumplings zongzi wrapped in green bamboo leaves tied with colorful threads, on a rustic wooden board, dragon boat festival festive atmosphere, warm natural light, close-up food photography, highly detailed, no text, no watermark
+参数: 1536x1024, quality=medium
+
+【images/mooncake.png —— 月饼】
+Prompt: Traditional Chinese mooncakes with intricate floral and character patterns arranged on a blue-white porcelain plate, a cup of osmanthus tea, mid-autumn festival, warm golden moonlight ambiance, elegant composition, professional food photography, no text, no watermark
+参数: 1536x1024, quality=medium
+
+【images/tangyuan.png —— 汤圆】
+Prompt: Sweet glutinous rice balls tangyuan floating in a bowl of warm syrup with osmanthus flowers, red Chinese lanterns softly blurred behind, lantern festival cozy atmosphere, warm lighting, appetizing close-up food photography, no text, no watermark
+参数: 1536x1024, quality=medium
+
+【images/tanghulu.png —— 糖葫芦】
+Prompt: Chinese candied haws tanghulu skewers with glossy translucent red sugar coating, traditional Beijing street food, winter festive atmosphere, close-up with soft bokeh background, vibrant colors, professional food photography, no text, no watermark
+参数: 1536x1024, quality=medium
+
+【images/shandong.png —— 鲁菜】
+Prompt: Authentic Shandong cuisine braised sea cucumber and sweet and sour carp, elegant plating on blue and white porcelain, refined Chinese banquet table, soft warm daylight, professional food photography, highly detailed, no text, no watermark
+参数: 1536x1024, quality=medium
+
+【images/tea-ceremony.png —— 茶艺茶点】
+Prompt: Chinese tea ceremony with purple clay teapot and small tea cups beside traditional pastry snacks, bamboo tea mat, serene Zen atmosphere, soft natural light, warm earthy tones, elegant still life photography, no text, no watermark
+参数: 1536x1024, quality=medium
+
+----------------------------------------------------------
+二、背景音乐创作思路（audio/guofeng-bgm.wav）
+----------------------------------------------------------
+思路: 以中国传统五声音阶"宫、商、角、徵、羽"（C D E G A）
+为基础，用程序合成由正弦波与二次泛音叠加的旋律，配合正弦
+包络模拟音符的强弱起伏，生成 24 秒古风纯音乐，营造古雅
+宁静的浏览氛围。采样率 22050Hz，单声道。
+
+----------------------------------------------------------
+三、网站内容与代码生成说明
+----------------------------------------------------------
+主题: 弘扬中国传统文化网站，自拟子标题"寻味华夏 · 舌尖上的
+千年传承"，选题方向为中华传统美食文化。
+
+代码生成要求: 使用原生 HTML5 + CSS3 + JavaScript，不使用任何
+第三方前端框架；配色贴合传统文化主题（中国红、墨色、鎏金）；
+包含导航栏、图文展示、卡片布局、图片排版、表格、有序/无序
+列表、表单控件、音频、视频与 JS 交互；站点根目录包含
+images、css、audio、video 子文件夹，主页命名 index.html，
+其他页面使用英文命名；代码缩进规范并附必要注释。
+
+----------------------------------------------------------
+四、演示视频说明（video/demo.mp4）
+----------------------------------------------------------
+当前 video/demo.mp4 为占位演示视频（CC0 授权，约 1.1MB）。
+按考核要求，需录制 3 分钟以内、压缩至 10MB 以内的讲解视频，
+讲解网站设计思路和流程、展示作品实际成果，并嵌入网页中。
+请用你录制的视频替换此文件（保持文件名 demo.mp4 即可，
+网页会自动引用），替换后即可满足"视频嵌入网页"的要求。
+
+----------------------------------------------------------
+五、上线说明（GitHub 仓库 + GitHub Pages）
+----------------------------------------------------------
+本目录即完整站点源码。上线步骤：
+1. 在 GitHub 新建仓库（如 xunwei-huaxia）；
+2. 将本目录所有文件上传至该仓库；
+3. 仓库 Settings → Pages → Source 选择 main 分支根目录保存；
+4. 得到 GitHub Pages 链接，与仓库链接一并提交给老师。
+==========================================================
