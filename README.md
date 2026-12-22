@@ -31,6 +31,10 @@
 - **多媒体**：图片展示、`<audio>` 背景音乐（五声音阶程序合成）、`<video>` 演示视频
 - **站点结构**：`images/`、`css/`、`audio/`、`video/` 分类目录，`ai.txt` 记录全部 AI 提示词
 
+## 演示视频
+
+`video/demo.mp4`：时长 2 分 17.6 秒、1280×720、24fps、约 8.1MB（满足 3 分钟内 / 10MB 内要求），含 AI 配音、中文字幕、背景音乐与网站实际操作录屏，已嵌入全部 5 个页面（首页「影像与声音」、关于我们「作品视频演示」，以及八大菜系/节令食俗/烹饪文化页底部的「作品视频演示」区），配音与字幕素材在 `video/narration/`。
+
 ## 本地运行
 
 直接用浏览器打开 `index.html` 即可，或在项目目录启动本地服务器：
@@ -43,4 +47,5 @@ python -m http.server 8000
 
 ## 在线预览
 
-GitHub Pages 地址见仓库 Settings → Pages（提交后补充）。
+- GitHub 仓库：https://github.com/ZLFjpg/xunwei-huaxia
+- GitHub Pages：https://zlfjpg.github.io/xunwei-huaxia/
