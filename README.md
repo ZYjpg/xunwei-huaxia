@@ -47,5 +47,5 @@ python -m http.server 8000
 
 ## 在线预览
 
-- GitHub 仓库：https://github.com/ZLFjpg/xunwei-huaxia
-- GitHub Pages：https://zlfjpg.github.io/xunwei-huaxia/
+- GitHub 仓库：https://github.com/ZYjpg/xunwei-huaxia
+- GitHub Pages：https://zyjpg.github.io/xunwei-huaxia/
